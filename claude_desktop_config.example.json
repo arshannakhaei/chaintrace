@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chaintrace": {
+      "command": "C:\\path\\to\\chaintrace\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\chaintrace\\mcp_server.py"]
+    }
+  }
+}

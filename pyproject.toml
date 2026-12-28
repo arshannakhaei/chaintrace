@@ -1,0 +1,30 @@
+[project]
+name = "chaintrace"
+version = "0.1.0"
+description = "Multi-chain wallet transaction tracing and fund-flow analysis"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 160
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+  "B008", # FastAPI's Depends()/Query() idiom needs calls in argument defaults
+  "B905", # zip() over equal-length lists built side by side
+  "E501", # Persian sentences in templates
+  "UP042", # plain (str, Enum) is kept on purpose: its str() differs from StrEnum
+  "UP017", # timezone.utc and datetime.UTC are the same object
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"] # sys.path is set before the app is imported
+"backend/tests/*" = ["F811"] # fixtures imported from another test module
